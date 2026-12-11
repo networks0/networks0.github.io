@@ -1,0 +1,326 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boya Pâtisserie | لوحة الإدارة</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f8f3eb;
+      color: #3b261b;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6b422b;
+    }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      margin: 20px 0;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px #00000010;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    button {
+      background: #6b422b;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background: #4c2d1c;
+    }
+
+    .delete {
+      background: #b83232;
+    }
+
+    .product {
+      border: 1px solid #eee;
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 10px;
+      background: #fffdf9;
+    }
+
+    .product img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .actions button {
+      flex: 1;
+    }
+
+    #message {
+      text-align: center;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>لوحة إدارة Boya Pâtisserie</h1>
+
+  <section class="panel" id="loginPanel">
+    <h2>تسجيل الدخول</h2>
+    <input type="password" id="password" placeholder="كلمة سر الإدارة">
+    <button onclick="login()">دخول</button>
+  </section>
+
+  <div id="adminPanel" class="hidden">
+
+    <section class="panel">
+      <h2 id="formTitle">إضافة منتج جديد</h2>
+
+      <form id="productForm">
+        <input type="text" id="name" placeholder="اسم المنتج" required>
+
+        <textarea id="description" placeholder="وصف المنتج"></textarea>
+
+        <input type="number" id="price" placeholder="السعر بالدرهم" min="0" step="0.01" required>
+
+        <input type="text" id="category" placeholder="التصنيف">
+
+        <input type="url" id="image_url" placeholder="رابط صورة المنتج">
+
+        <label>
+          <input type="checkbox" id="available" checked style="width:auto">
+          المنتج متوفر
+        </label>
+
+        <button type="submit">حفظ المنتج</button>
+        <button type="button" id="cancelEdit" class="hidden" onclick="resetForm()">إلغاء التعديل</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>المنتجات</h2>
+      <button onclick="loadProducts()">تحديث القائمة</button>
+      <div id="products"></div>
+    </section>
+
+    <button onclick="logout()" class="delete">تسجيل الخروج</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<script>
+const API = "https://boya-admin-api.taki84123.workers.dev";
+
+let token = "";
+let products = [];
+let editingId = null;
+
+function showMessage(text, error = false) {
+  const el = document.getElementById("message");
+  el.textContent = text;
+  el.style.color = error ? "#b83232" : "#287a36";
+}
+
+async function apiRequest(path, method = "GET", data = null) {
+  const options = {
+    method,
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (data) {
+    options.body = JSON.stringify(data);
+  }
+
+  const res = await fetch(API + path, options);
+
+  const result = await res.json();
+
+  if (!res.ok) {
+    throw new Error(result.error || "حدث خطأ");
+  }
+
+  return result;
+}
+
+async function login() {
+  token = document.getElementById("password").value;
+
+  try {
+    await loadProducts();
+
+    document.getElementById("loginPanel").classList.add("hidden");
+    document.getElementById("adminPanel").classList.remove("hidden");
+
+    showMessage("تم تسجيل الدخول بنجاح");
+  } catch (error) {
+    token = "";
+    showMessage("كلمة السر غير صحيحة أو حدث خطأ: " + error.message, true);
+  }
+}
+
+async function loadProducts() {
+  products = await apiRequest("/api/products");
+  renderProducts();
+}
+
+function renderProducts() {
+  const container = document.getElementById("products");
+
+  if (!products.length) {
+    container.innerHTML = "<p>لا توجد منتجات حتى الآن.</p>";
+    return;
+  }
+
+  container.innerHTML = products.map(product => `
+    <div class="product">
+      <h3>${escapeHTML(product.name)}</h3>
+
+      ${product.image_url ? `
+        <img src="${escapeHTML(product.image_url)}" alt="">
+      ` : ""}
+
+      <p>${escapeHTML(product.description || "")}</p>
+      <p>السعر: ${Number(product.price).toFixed(2)} درهم</p>
+      <p>التصنيف: ${escapeHTML(product.category || "")}</p>
+      <p>${product.is_available ? "متوفر" : "غير متوفر"}</p>
+
+      <div class="actions">
+        <button onclick="editProduct(${product.id})">تعديل</button>
+        <button class="delete" onclick="deleteProduct(${product.id})">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+}
+
+document.getElementById("productForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    price: Number(document.getElementById("price").value),
+    category: document.getElementById("category").value.trim(),
+    image_url: document.getElementById("image_url").value.trim(),
+    is_available: document.getElementById("available").checked
+  };
+
+  try {
+    if (editingId) {
+      await apiRequest("/api/products/" + editingId, "PUT", data);
+      showMessage("تم تعديل المنتج بنجاح");
+    } else {
+      await apiRequest("/api/products", "POST", data);
+      showMessage("تمت إضافة المنتج بنجاح");
+    }
+
+    resetForm();
+    await loadProducts();
+
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+function editProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  editingId = id;
+
+  document.getElementById("name").value = product.name;
+  document.getElementById("description").value = product.description || "";
+  document.getElementById("price").value = product.price;
+  document.getElementById("category").value = product.category || "";
+  document.getElementById("image_url").value = product.image_url || "";
+  document.getElementById("available").checked = Boolean(product.is_available);
+
+  document.getElementById("formTitle").textContent = "تعديل المنتج";
+  document.getElementById("cancelEdit").classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteProduct(id) {
+  if (!confirm("هل تريد حذف هذا المنتج نهائيًا؟")) return;
+
+  try {
+    await apiRequest("/api/products/" + id, "DELETE");
+    await loadProducts();
+    showMessage("تم حذف المنتج");
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+}
+
+function resetForm() {
+  editingId = null;
+  document.getElementById("productForm").reset();
+  document.getElementById("formTitle").textContent = "إضافة منتج جديد";
+  document.getElementById("cancelEdit").classList.add("hidden");
+}
+
+function logout() {
+  token = "";
+  products = [];
+
+  document.getElementById("password").value = "";
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  showMessage("تم تسجيل الخروج");
+}
+</script>
+</body>
+</html>
+```
