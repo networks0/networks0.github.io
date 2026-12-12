@@ -813,6 +813,7 @@ async function loadProducts() {
             : (data.results || data.products || []);
 
         products.forEach(product => {
+            const category = String(product.category || "cake").toLowerCase();
             const categoryNames = {
             cake: "حلويات",
             bread: "مخبوزات",
