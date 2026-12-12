@@ -834,6 +834,9 @@ async function loadProducts() {
 
             const info = document.createElement("div");
             info.className = "product-info";
+            const categoryElement = document.createElement("span");
+categoryElement.className = "product-category";
+categoryElement.textContent = categoryLabel;
 
             const name = document.createElement("h3");
             name.textContent = product.name;
