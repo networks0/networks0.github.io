@@ -179,6 +179,13 @@
             transform: translateY(-4px);
             background: #d2b57e;
         }
+        .product-category {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
 
         /* SECTION */
 
@@ -813,15 +820,15 @@ async function loadProducts() {
             : (data.results || data.products || []);
 
         products.forEach(product => {
-            const category = String(product.category || "cake").toLowerCase();
-            const categoryNames = {
-            cake: "حلويات",
-            bread: "مخبوزات",
-            viennoiserie: "معجنات"
-            };
+            const category = String(product.category || "cake").trim().toLowerCase();
 
-            const category = product.category || "cake";
-            const categoryLabel = categoryNames[category.toLowerCase()] || category;
+const categoryNames = {
+    cake: "حلويات",
+    bread: "مخبوزات",
+    viennoiserie: "معجنات"
+};
+
+const categoryLabel = categoryNames[category] || category;
 
             const card = document.createElement("div");
             card.className = "product-card";
@@ -858,7 +865,7 @@ categoryElement.textContent = categoryLabel;
             button.textContent = "اطلب";
 
             bottom.append(price, button);
-            info.append(name, description, bottom);
+            info.append(categoryElement, name, description, bottom);
             card.append(image, info);
             grid.appendChild(card);
         });
