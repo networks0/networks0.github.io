@@ -813,7 +813,14 @@ async function loadProducts() {
             : (data.results || data.products || []);
 
         products.forEach(product => {
-            const category = String(product.category || "cake").toLowerCase();
+            const categoryNames = {
+            cake: "حلويات",
+            bread: "مخبوزات",
+            viennoiserie: "معجنات"
+            };
+
+            const category = product.category || "cake";
+            const categoryLabel = categoryNames[category.toLowerCase()] || category;
 
             const card = document.createElement("div");
             card.className = "product-card";
