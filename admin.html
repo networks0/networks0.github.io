@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boya Pâtisserie | لوحة الإدارة</title>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<link rel="icon" type="image/svg+xml" href="/Asset-1.svg">
 
 <style>
 * {
@@ -222,10 +224,37 @@ button:hover {
     <option value="viennoiserie">
 </datalist>
 
-    <label class="image-label">صورة المنتج من جهازك</label>
-    <input type="file" id="image_file" accept="image/jpeg,image/png,image/webp,image/avif">
+    
+<div class="image-upload-wrapper">
 
-    <img id="imagePreview" alt="معاينة الصورة">
+    <label class="image-label">صورة المنتج</label>
+
+    <label class="image-upload" id="imageUpload">
+
+        <input
+            type="file"
+            id="image_file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+        >
+
+        <span class="upload-icon"> <i class='bx bx-image-add'></i> </span>
+
+        <span class="upload-title">
+            اضغط هنا لاختيار صورة المنتج
+        </span>
+
+        <span class="upload-description">
+            JPG - PNG - WEBP - AVIF
+            <br>
+            الحد الأقصى 5MB
+        </span>
+
+    </label>
+
+    <img id="imagePreview" alt="معاينة صورة المنتج">
+
+</div>
+
 
     <label>
       <input type="checkbox" id="available" checked style="width:auto">
