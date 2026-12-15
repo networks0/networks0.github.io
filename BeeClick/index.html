@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeeClick - متجر الحواسيب والمعدات المعلوماتية بأكادير</title>
+
+    <!-- الخط والأيقونات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --primary-dark: #d97706;
+            --secondary-color: #1e293b;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --white: #fff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -2px rgba(0, 0, 0, .05);
+
+            /* هوية قسم المنتجات: كحلي داكن + أصفر BeeClick + أزرق نيون */
+            --navy-900: #0b1220;
+            --navy-800: #111b30;
+            --neon-blue: #3b82f6;
+            --line: rgba(148, 163, 184, .18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            color: var(--white);
+            background: var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo img {
+            object-fit: cover;
+            width: 90px;
+            border-radius: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--white);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color .3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            height: 90vh;
+            padding: 4rem 5%;
+            color: var(--white);
+            text-align: center;
+            background-image: linear-gradient(135deg, rgb(16, 37, 75), #0f172a26), url('https://i.ibb.co/Lmrw9HM/download.jpg');
+            background-size: cover;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #cbd5e1;
+            font-size: 1.2rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, .1);
+            font-size: .9rem;
+        }
+
+        .badge i {
+            color: var(--primary-color);
+        }
+
+        /* ===== قسم المنتجات ===== */
+        .products-section {
+            padding: 4rem 0;
+            background: var(--navy-900);
+            cursor: default;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .section-title h2::after {
+            position: absolute;
+            right: 25%;
+            bottom: 0;
+            width: 50%;
+            height: 4px;
+            content: "";
+            border-radius: 2px;
+            background: var(--primary-color);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 8px 22px;
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            color: #cbd5e1;
+            background: var(--navy-800);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--neon-blue);
+            color: var(--white);
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary-color);
+            color: var(--navy-900);
+            background: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--navy-800);
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 1px var(--neon-blue), 0 10px 30px -10px rgba(59, 130, 246, .45);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--navy-900);
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .condition-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            color: var(--white);
+            background: rgba(11, 18, 32, .85);
+            border: 1px solid var(--line);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .condition-tag.new {
+            color: var(--navy-900);
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .product-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px;
+        }
+
+        .product-title {
+            margin-bottom: 6px;
+            color: var(--white);
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .product-price span {
+            color: #94a3b8;
+            font-size: .9rem;
+            font-weight: 500;
+        }
+
+        .product-summary {
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            color: #cbd5e1;
+            font-size: .92rem;
+            list-style: none;
+        }
+
+        .product-summary li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .product-summary li i {
+            color: var(--neon-blue);
+            font-size: .8rem;
+        }
+
+        .btn-details {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 8px;
+            color: var(--navy-900);
+            background: var(--primary-color);
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        .btn-details:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ===== نافذة التفاصيل ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            background: rgba(15, 23, 42, .75);
+            backdrop-filter: blur(4px);
+            transition: opacity .3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 750px;
+            max-height: 90vh;
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--white);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+            transform: scale(.9);
+            transition: transform .3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            color: var(--white);
+            background: var(--secondary-color);
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            border: 0;
+            color: var(--white);
+            background: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color .3s;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .modal-img {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .modal-body .product-price {
+            color: var(--primary-dark);
+        }
+
+        .modal-body .product-price span {
+            color: var(--text-muted);
+        }
+
+        .specs-list {
+            margin: 15px 0;
+            list-style: none;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: .95rem;
+        }
+
+        .specs-list li strong {
+            color: var(--secondary-color);
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px 25px;
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: var(--white);
+            background: #25d366;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+        }
+
+        footer {
+            padding: 3rem 5% 1.5rem;
+            color: var(--white);
+            background: var(--secondary-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-size: .95rem;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            color: #94a3b8;
+            font-size: .9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 1230px) {
+            .hero {
+                background-position: right;
+                background-size: cover;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .hero {
+                height: 50vh;
+                background-size: cover;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .products-section {
+                padding: 3rem 0;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-img {
+                max-height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 10px;
+            }
+
+            .modal-body {
+                padding: 16px;
+            }
+
+            .modal-footer {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <a class="logo" href="#">
+            <img src="https://scontent.ftng4-1.fna.fbcdn.net/v/t39.30808-1/904514020_2183033659009999_716240577046384641_n.avif?stp=dst-jpg_tt6&cstp=mx958x959&ctp=s200x200&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeHOHvGF2C_2Fss0syLeqmTdwf9zR0TgdqrB_3NHROB2qiPMdVJdwDRKHFWgFpO3eh6GbLD72rDCjnOZ5b-kqF3w&_nc_ohc=402NVBBHuJ8Q7kNvwHHYycE&_nc_oc=Adp8cuNkdyZLfiTkcot3S_-Gm2ztjjUQcDb_l1soyx_-Nu9o8dEoXXm7mjwXL2GVfSk&_nc_pt=1&_nc_zt=24&_nc_ht=scontent.ftng4-1.fna&_nc_gid=T2DhvHnqmiT-XRj0auuivQ&_nc_ss=7b3a8&oh=00_AQXDJoe2lzoS0pz9ohl3FnXOc0XaZRov2HpHrUIae7GRWw&oe=6B25FEFA"
+                alt="">
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#contact">موقعنا وتواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+        <h1>متجر BeeClick للمعدات المعلوماتية بأكادير</h1>
+        <p>
+            وجهتكم الموثوقة لاقتناء أفضل الحواسيب المحمولة والمكتبية
+            (الجديدة والمستعملة بحالة ممتازة) بأفضل الأسعار في المغرب.
+        </p>
+
+        <div class="hero-badges">
+            <div class="badge"><i class="fa-solid fa-truck"></i> توصيل لجميع المدن المغربية</div>
+            <div class="badge"><i class="fa-solid fa-shield-halved"></i> ضمان وجودة عالية</div>
+            <div class="badge"><i class="fa-solid fa-location-dot"></i> شارع فرحات حشاد، أكادير</div>
+        </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>أحدث الأجهزة المتوفرة</h2>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" type="button" onclick="filterProducts('all', this)">الكل</button>
+                <button class="filter-btn" type="button" onclick="filterProducts('جديد', this)">أجهزة جديدة</button>
+                <button class="filter-btn" type="button" onclick="filterProducts('مستعمل', this)">مستعمل
+                    (كالجديد)</button>
+            </div>
+
+            <div class="products-grid" id="productsContainer"></div>
+        </div>
+    </section>
+
+    <!-- نافذة تفاصيل المنتج -->
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnOutside(event)">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h3 id="modalTitle">تفاصيل المنتج</h3>
+                <button class="close-modal" type="button" aria-label="إغلاق" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <img class="modal-img" id="modalImg" src="" alt="صورة المنتج">
+                <div>
+                    <div class="product-price" id="modalPrice"></div>
+                    <p id="modalDesc"></p>
+                    <h4>المواصفات التقنية الكاملة:</h4>
+                    <ul class="specs-list" id="modalSpecs"></ul>
+                    <p id="modalNote"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span>متوفر في المحل والتوصيل متاح</span>
+                <a class="btn-whatsapp" id="modalWhatsappBtn" href="#" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    اطلب الجهاز الآن عبر واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات المتجر -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>BeeClick Agadir</h4>
+                <p>
+                    متخصصون في بيع الحواسيب المحمولة، شاشات العرض، وإكسسوارات الحاسوب
+                    بأثمنة تنافسية وخدمة ما بعد البيع.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>معلومات التواصل</h4>
+                <p><i class="fa-solid fa-location-dot"></i> N°1 Immeuble N17 Av Farhat Hachad, Hay, Agadir 80000</p>
+                <a href="tel:+212671286406"><i class="fa-solid fa-phone"></i> 06 71 28 64 06</a>
+                <a href="https://instagram.com/BeeClick_" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-instagram"></i> @BeeClick_
+                </a>
+            </div>
+
+            <div class="footer-col">
+                <h4>خدماتنا</h4>
+                <p>بيع الحواسيب الجديدة والمستعملة</p>
+                <p>إرسال الطلبات عبر الأمانة (Amana) وخدمات التوصيل السريع لكل المدن</p>
+                <p>استشارة مجانية لاختيار الحاسوب المناسب لعملك أو دراستك</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            جميع الحقوق محفوظة © 2026 متجر BeeClick - أكادير
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات المنتجات: أضف أو عدّل المنتجات من هنا.
+        const productsData = [
+            {
+                id: 1,
+                name: "HP EliteBook 840 G8",
+                price: "5,400",
+                condition: "مستعمل",
+                image: "https://i.ibb.co/jk056BBZ/download.jpg",
+                shortSpecs: [
+                    "المعالج: Intel Core i5 الجيل 11",
+                    "الرام: 16GB DDR4",
+                    "التخزين: 512GB NVMe SSD"
+                ],
+                description: "حاسوب أعمال احترافي بهيكل معدني أنيق وخفيف الوزن، مثالي للبرمجة، المحاسبة، والاستخدام المكتبي المكثف.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i5-1145G7 (حتى 4.4GHz)",
+                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
+                    "القرص الصلب": "512 GB PCIe NVMe SSD سريع جداً",
+                    "الشاشة": "14 بوصة Full HD IPS مضادة للانعكاس",
+                    "كرت الشاشة": "Intel Iris Xe Graphics",
+                    "البطارية": "تدوم من 5 إلى 7 ساعات مع الشاحن الأصلي",
+                    "إضافات": "لوحة مفاتيح مضيئة، بصمة أصبع، منفذ Thunderbolt"
+                },
+                note: "الحاسوب مستورد بحالة ممتازة (Grade A+) مع ضمان 3 أشهر."
+            },
+            {
+                id: 2,
+                name: "Lenovo ThinkPad T14 Gen 2",
+                price: "5,800",
+                condition: "مستعمل",
+                image: "https://i.ibb.co/Hp4dZXc1/download.jpg",
+                shortSpecs: [
+                    "المعالج: Intel Core i7 الجيل 11",
+                    "الرام: 16GB DDR4",
+                    "التخزين: 512GB SSD"
+                ],
+                description: "سلسلة ThinkPad المعروفة بصلابتها العالية ولوحة مفاتيحها المريحة جداً للكتابة الطويلة والعمل الشاق.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i7-1165G7 (4 أنوية)",
+                    "الذاكرة العشوائية (RAM)": "16 GB قابلة للتطوير",
+                    "القرص الصلب": "512 GB M.2 NVMe SSD",
+                    "الشاشة": "14 بوصة FHD (1920x1080)",
+                    "كرت الشاشة": "Intel Iris Xe Graphics",
+                    "نظام التشغيل": "Windows 11 Pro أصلي مفعل",
+                    "المنافذ": "HDMI, USB-C, RJ45, قارئ بطاقات"
+                },
+                note: "مفحوص بالكامل من طرف فريق BeeClick وجاهز للاستخدام الفوري."
+            },
+            {
+                id: 3,
+                name: "ASUS TUF Gaming F15",
+                price: "8,900",
+                condition: "جديد",
+                image: "https://i.ibb.co/7cXbFkk/download.jpg",
+                shortSpecs: [
+                    "المعالج: Core i5-12500H",
+                    "كرت الشاشة: RTX 3050 4GB",
+                    "الشاشة: 144Hz Gaming"
+                ],
+                description: "حاسوب مخصص للألعاب والمونتاج والتصميم الهندسي (3D)، مزود بنظام تبريد متطور وشاشة فائقة السلاسة.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i5-12500H (12 نواة)",
+                    "كرت الشاشة (GPU)": "NVIDIA GeForce RTX 3050 4GB GDDR6",
+                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
+                    "القرص الصلب": "512 GB NVMe SSD",
+                    "الشاشة": "15.6 بوصة FHD بتردد 144Hz",
+                    "لوحة المفاتيح": "إضاءة خلفية RGB قابلة للتخصيص",
+                    "الحالة": "جديد في العلبة الأصلية غير مفتوحة"
+                },
+                note: "يشمل ضمان الشركة المصنعة لمدة سنة كاملة."
+            },
+            {
+                id: 4,
+                name: "Apple MacBook Air M1",
+                price: "7,600",
+                condition: "مستعمل",
+                image: "https://i.ibb.co/NgbrvWVt/download.jpg",
+                shortSpecs: [
+                    "المعالج: شريحة Apple M1",
+                    "الرام: 8GB الموحدة",
+                    "التخزين: 256GB SSD"
+                ],
+                description: "أداء خارق وصامت تماماً بدون مروحة، مع شاشة Retina خلابة وبطارية تدوم طوال اليوم.",
+                fullSpecs: {
+                    "المعالج (CPU)": "شريحة Apple M1 بمعالج ثماني النواة",
+                    "الذاكرة العشوائية (RAM)": "8 GB Unified Memory",
+                    "القرص الصلب": "256 GB SSD فائق السرعة",
+                    "الشاشة": "13.3 بوصة Retina بدقة 2560x1600",
+                    "صحة البطارية": "أكثر من 92% (تدوم حتى 14 ساعة)",
+                    "الوزن": "1.29 كجم فقط",
+                    "الملحقات": "شاحن Apple الأصلي وكابل Type-C"
+                },
+                note: "حالة نظيفة جداً بدون خدوش، متوفر باللون الرمادي الفلكي."
+            }
+        ];
+
+        const container = document.getElementById("productsContainer");
+
+        // عرض المنتجات حسب الفئة المختارة.
+        function renderProducts(filter = "all") {
+            container.innerHTML = "";
+
+            const filteredProducts = filter === "all"
+                ? productsData
+                : productsData.filter(product => product.condition === filter);
+
+            filteredProducts.forEach(product => {
+                const badgeClass = product.condition === "جديد" ? "new" : "";
+                const shortSpecsHTML = product.shortSpecs
+                    .map(spec => `<li><i class="fa-solid fa-check"></i><span>${spec}</span></li>`)
+                    .join("");
+
+                const card = `
+          <article class="product-card">
+            <div class="product-img-wrapper">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              <span class="condition-tag ${badgeClass}">${product.condition}</span>
+            </div>
+
+            <div class="product-info">
+              <div>
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-price">${product.price} <span>درهم</span></p>
+                <ul class="product-summary">${shortSpecsHTML}</ul>
+              </div>
+
+              <button class="btn-details" type="button" onclick="openModal(${product.id})">
+                <i class="fa-solid fa-circle-info"></i>
+                المزيد من التفاصيل
+              </button>
+            </div>
+          </article>
+        `;
+
+                container.insertAdjacentHTML("beforeend", card);
+            });
+        }
+
+        // تصفية المنتجات.
+        function filterProducts(category, button) {
+            document.querySelectorAll(".filter-btn").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            renderProducts(category);
+        }
+
+        // فتح نافذة تفاصيل المنتج.
+        function openModal(productId) {
+            const product = productsData.find(item => item.id === productId);
+            if (!product) return;
+
+            document.getElementById("modalTitle").textContent = product.name;
+            document.getElementById("modalImg").src = product.image;
+            document.getElementById("modalImg").alt = product.name;
+            document.getElementById("modalPrice").innerHTML =
+                `${product.price} <span>درهم مغربي</span>`;
+            document.getElementById("modalDesc").textContent = product.description;
+            document.getElementById("modalNote").textContent = product.note;
+
+            const specsList = document.getElementById("modalSpecs");
+            specsList.innerHTML = "";
+
+            for (const [key, value] of Object.entries(product.fullSpecs)) {
+                const item = document.createElement("li");
+                const label = document.createElement("strong");
+                const detail = document.createElement("span");
+
+                label.textContent = `${key}:`;
+                detail.textContent = value;
+                item.append(label, detail);
+                specsList.appendChild(item);
+            }
+
+            const phone = "212671286406";
+            const message = `السلام عليكم متجر BeeClick، أود الاستفسار وطلب جهاز: ${product.name} بسعر ${product.price} درهم.`;
+            document.getElementById("modalWhatsappBtn").href =
+                `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+            document.getElementById("productModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        // إغلاق النافذة.
+        function closeModal() {
+            document.getElementById("productModal").classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        // إغلاق النافذة عند الضغط على الخلفية خارج الصندوق.
+        function closeModalOnOutside(event) {
+            if (event.target.id === "productModal") {
+                closeModal();
+            }
+        }
+
+        // إغلاق النافذة بزر Escape.
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeModal();
+        });
+
+        // عرض جميع المنتجات عند تحميل الصفحة.
+        renderProducts();
+    </script>
+</body>
+
+</html>
