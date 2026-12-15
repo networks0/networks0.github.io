@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة إدارة المنتجات - BeeClick</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- النسخة المنشورة الحالية (إن وُجد الملف بجانب هذه الصفحة) -->
+    <script src="products.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --primary-dark: #d97706;
+            --navy-900: #0b1220;
+            --navy-800: #111b30;
+            --navy-700: #1e293b;
+            --neon-blue: #3b82f6;
+            --line: rgba(148, 163, 184, .18);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            background: var(--navy-900);
+            line-height: 1.6;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 5%;
+            border-bottom: 3px solid var(--primary-color);
+            background: var(--navy-700);
+        }
+
+        .topbar h1 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--text);
+            background: var(--navy-800);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .25s;
+        }
+
+        .btn:hover {
+            border-color: var(--neon-blue);
+        }
+
+        .btn-primary {
+            border-color: var(--primary-color);
+            color: var(--navy-900);
+            background: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--primary-dark);
+            background: var(--primary-dark);
+        }
+
+        .btn-danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        .notice {
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            border-right: 4px solid var(--neon-blue);
+            border-radius: 8px;
+            color: var(--muted);
+            background: var(--navy-800);
+            font-size: .92rem;
+        }
+
+        .notice strong {
+            color: var(--text);
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--navy-800);
+        }
+
+        .row img {
+            flex-shrink: 0;
+            width: 96px;
+            height: 72px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--navy-900);
+        }
+
+        .row-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .row-info h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .row-info p {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-right: 8px;
+            padding: 1px 10px;
+            border-radius: 5px;
+            color: var(--text);
+            background: var(--navy-700);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .tag.new {
+            color: var(--navy-900);
+            background: var(--primary-color);
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .empty {
+            padding: 40px;
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* نافذة النموذج */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(2, 6, 23, .8);
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .dialog {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 720px;
+            max-height: 92vh;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--navy-800);
+        }
+
+        .dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: var(--navy-700);
+        }
+
+        .dialog-head h2 {
+            font-size: 1.15rem;
+        }
+
+        .dialog-head button {
+            border: 0;
+            color: var(--text);
+            background: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .dialog-body {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .dialog-foot {
+            display: flex;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        .field label,
+        .block-label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--text);
+            background: var(--navy-900);
+            font-size: .95rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--neon-blue);
+        }
+
+        textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .img-box {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .img-preview {
+            width: 150px;
+            height: 112px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--navy-900);
+        }
+
+        .img-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .spec-row {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr auto;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .spec-row button {
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            background: var(--navy-900);
+            cursor: pointer;
+        }
+
+        .spec-row button:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .img-box {
+                grid-template-columns: 1fr;
+            }
+
+            .row {
+                flex-wrap: wrap;
+            }
+
+            .row-actions {
+                width: 100%;
+            }
+
+            .row-actions .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <h1><i class="fa-solid fa-gear"></i> لوحة إدارة منتجات BeeClick</h1>
+        <div class="actions">
+            <button class="btn btn-primary" type="button" id="addBtn"><i class="fa-solid fa-plus"></i> إضافة منتج</button>
+            <button class="btn" type="button" id="exportBtn"><i class="fa-solid fa-download"></i> تنزيل products.js</button>
+            <button class="btn" type="button" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> استرجاع النسخة المنشورة</button>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <div class="notice">
+            التعديلات تُحفظ تلقائياً في هذا المتصفح كمسودة. لنشرها في المتجر:
+            <strong>نزّل ملف products.js</strong> وضعه في نفس مجلد <strong>index.html</strong> مع استبدال القديم.
+        </div>
+
+        <div class="list" id="list"></div>
+    </div>
+
+    <!-- نموذج الإضافة / التعديل -->
+    <div class="overlay" id="overlay">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+            <div class="dialog-head">
+                <h2 id="dialogTitle">إضافة منتج</h2>
+                <button type="button" id="closeBtn" aria-label="إغلاق">&times;</button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="fName">اسم المنتج</label>
+                        <input type="text" id="fName">
+                    </div>
+                    <div class="field">
+                        <label for="fPrice">السعر (بالدرهم)</label>
+                        <input type="text" id="fPrice" placeholder="5,400">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="fCondition">الحالة</label>
+                    <select id="fCondition">
+                        <option value="جديد">جديد</option>
+                        <option value="مستعمل">مستعمل</option>
+                    </select>
+                </div>
+
+                <div>
+                    <span class="block-label">الصورة</span>
+                    <div class="img-box">
+                        <img class="img-preview" id="imgPreview" alt="معاينة">
+                        <div class="img-inputs">
+                            <input type="url" id="fImageUrl" placeholder="الصق رابط الصورة https://...">
+                            <input type="file" id="fImageFile" accept="image/*">
+                            <span class="hint">اختر رابطاً أو ارفع صورة من جهازك (تُصغَّر تلقائياً لتخفيف حجم الملف).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="fShort">المواصفات المختصرة (سطر لكل مواصفة، تظهر على البطاقة)</label>
+                    <textarea id="fShort"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="fDesc">الوصف</label>
+                    <textarea id="fDesc"></textarea>
+                </div>
+
+                <div>
+                    <span class="block-label">المواصفات التقنية الكاملة</span>
+                    <div id="specRows"></div>
+                    <button class="btn" type="button" id="addSpecBtn"><i class="fa-solid fa-plus"></i> إضافة مواصفة</button>
+                </div>
+
+                <div class="field">
+                    <label for="fNote">ملاحظة (الضمان، الحالة...)</label>
+                    <textarea id="fNote"></textarea>
+                </div>
+            </div>
+
+            <div class="dialog-foot">
+                <button class="btn btn-primary" type="button" id="saveBtn"><i class="fa-solid fa-check"></i> حفظ</button>
+                <button class="btn" type="button" id="cancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "beeclick_products_draft";
+
+        // المنتجات الافتراضية عند عدم وجود مسودة أو ملف products.js
+        const DEFAULTS = [
+            {
+                id: 1, name: "HP EliteBook 840 G8", price: "5,400", condition: "مستعمل",
+                image: "https://i.ibb.co/jk056BBZ/download.jpg",
+                shortSpecs: ["المعالج: Intel Core i5 الجيل 11", "الرام: 16GB DDR4", "التخزين: 512GB NVMe SSD"],
+                description: "حاسوب أعمال احترافي بهيكل معدني أنيق وخفيف الوزن، مثالي للبرمجة، المحاسبة، والاستخدام المكتبي المكثف.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i5-1145G7 (حتى 4.4GHz)",
+                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
+                    "القرص الصلب": "512 GB PCIe NVMe SSD سريع جداً",
+                    "الشاشة": "14 بوصة Full HD IPS مضادة للانعكاس",
+                    "كرت الشاشة": "Intel Iris Xe Graphics",
+                    "البطارية": "تدوم من 5 إلى 7 ساعات مع الشاحن الأصلي",
+                    "إضافات": "لوحة مفاتيح مضيئة، بصمة أصبع، منفذ Thunderbolt"
+                },
+                note: "الحاسوب مستورد بحالة ممتازة (Grade A+) مع ضمان 3 أشهر."
+            },
+            {
+                id: 2, name: "Lenovo ThinkPad T14 Gen 2", price: "5,800", condition: "مستعمل",
+                image: "https://i.ibb.co/Hp4dZXc1/download.jpg",
+                shortSpecs: ["المعالج: Intel Core i7 الجيل 11", "الرام: 16GB DDR4", "التخزين: 512GB SSD"],
+                description: "سلسلة ThinkPad المعروفة بصلابتها العالية ولوحة مفاتيحها المريحة جداً للكتابة الطويلة والعمل الشاق.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i7-1165G7 (4 أنوية)",
+                    "الذاكرة العشوائية (RAM)": "16 GB قابلة للتطوير",
+                    "القرص الصلب": "512 GB M.2 NVMe SSD",
+                    "الشاشة": "14 بوصة FHD (1920x1080)",
+                    "كرت الشاشة": "Intel Iris Xe Graphics",
+                    "نظام التشغيل": "Windows 11 Pro أصلي مفعل",
+                    "المنافذ": "HDMI, USB-C, RJ45, قارئ بطاقات"
+                },
+                note: "مفحوص بالكامل من طرف فريق BeeClick وجاهز للاستخدام الفوري."
+            },
+            {
+                id: 3, name: "ASUS TUF Gaming F15", price: "8,900", condition: "جديد",
+                image: "https://i.ibb.co/7cXbFkk/download.jpg",
+                shortSpecs: ["المعالج: Core i5-12500H", "كرت الشاشة: RTX 3050 4GB", "الشاشة: 144Hz Gaming"],
+                description: "حاسوب مخصص للألعاب والمونتاج والتصميم الهندسي (3D)، مزود بنظام تبريد متطور وشاشة فائقة السلاسة.",
+                fullSpecs: {
+                    "المعالج (CPU)": "Intel Core i5-12500H (12 نواة)",
+                    "كرت الشاشة (GPU)": "NVIDIA GeForce RTX 3050 4GB GDDR6",
+                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
+                    "القرص الصلب": "512 GB NVMe SSD",
+                    "الشاشة": "15.6 بوصة FHD بتردد 144Hz",
+                    "لوحة المفاتيح": "إضاءة خلفية RGB قابلة للتخصيص",
+                    "الحالة": "جديد في العلبة الأصلية غير مفتوحة"
+                },
+                note: "يشمل ضمان الشركة المصنعة لمدة سنة كاملة."
+            },
+            {
+                id: 4, name: "Apple MacBook Air M1", price: "7,600", condition: "مستعمل",
+                image: "https://i.ibb.co/NgbrvWVt/download.jpg",
+                shortSpecs: ["المعالج: شريحة Apple M1", "الرام: 8GB الموحدة", "التخزين: 256GB SSD"],
+                description: "أداء خارق وصامت تماماً بدون مروحة، مع شاشة Retina خلابة وبطارية تدوم طوال اليوم.",
+                fullSpecs: {
+                    "المعالج (CPU)": "شريحة Apple M1 بمعالج ثماني النواة",
+                    "الذاكرة العشوائية (RAM)": "8 GB Unified Memory",
+                    "القرص الصلب": "256 GB SSD فائق السرعة",
+                    "الشاشة": "13.3 بوصة Retina بدقة 2560x1600",
+                    "صحة البطارية": "أكثر من 92% (تدوم حتى 14 ساعة)",
+                    "الوزن": "1.29 كجم فقط",
+                    "الملحقات": "شاحن Apple الأصلي وكابل Type-C"
+                },
+                note: "حالة نظيفة جداً بدون خدوش، متوفر باللون الرمادي الفلكي."
+            }
+        ];
+
+        const clone = data => JSON.parse(JSON.stringify(data));
+        const published = () => Array.isArray(window.PRODUCTS_DATA) ? clone(window.PRODUCTS_DATA) : clone(DEFAULTS);
+
+        let products;
+        try {
+            const draft = localStorage.getItem(STORAGE_KEY);
+            products = draft ? JSON.parse(draft) : null;
+        } catch (e) {
+            products = null;
+        }
+        if (!Array.isArray(products)) products = published();
+
+        let editingId = null;
+        let currentImage = "";
+
+        const $ = id => document.getElementById(id);
+
+        function saveDraft() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            } catch (e) {
+                alert("تعذّر حفظ المسودة في المتصفح (ربما بسبب كبر حجم الصور). نزّل products.js الآن حتى لا تفقد التعديلات.");
+            }
+        }
+
+        // ===== عرض القائمة =====
+        function renderList() {
+            const list = $("list");
+            list.innerHTML = "";
+
+            if (!products.length) {
+                const empty = document.createElement("div");
+                empty.className = "empty";
+                empty.textContent = "لا توجد منتجات. اضغط «إضافة منتج» للبدء.";
+                list.appendChild(empty);
+                return;
+            }
+
+            products.forEach(product => {
+                const row = document.createElement("div");
+                row.className = "row";
+
+                const img = document.createElement("img");
+                img.src = product.image;
+                img.alt = product.name;
+
+                const info = document.createElement("div");
+                info.className = "row-info";
+                const title = document.createElement("h3");
+                title.textContent = product.name;
+                const price = document.createElement("p");
+                price.textContent = `${product.price} درهم`;
+                const tag = document.createElement("span");
+                tag.className = "tag" + (product.condition === "جديد" ? " new" : "");
+                tag.textContent = product.condition;
+                price.appendChild(tag);
+                info.append(title, price);
+
+                const actions = document.createElement("div");
+                actions.className = "row-actions";
+
+                const editBtn = document.createElement("button");
+                editBtn.className = "btn";
+                editBtn.type = "button";
+                editBtn.innerHTML = '<i class="fa-solid fa-pen"></i> تعديل';
+                editBtn.onclick = () => openForm(product.id);
+
+                const delBtn = document.createElement("button");
+                delBtn.className = "btn btn-danger";
+                delBtn.type = "button";
+                delBtn.innerHTML = '<i class="fa-solid fa-trash"></i> حذف';
+                delBtn.onclick = () => deleteProduct(product.id);
+
+                actions.append(editBtn, delBtn);
+                row.append(img, info, actions);
+                list.appendChild(row);
+            });
+        }
+
+        // ===== النموذج =====
+        function addSpecRow(label = "", value = "") {
+            const row = document.createElement("div");
+            row.className = "spec-row";
+
+            const l = document.createElement("input");
+            l.type = "text";
+            l.placeholder = "الاسم (مثال: المعالج)";
+            l.value = label;
+
+            const v = document.createElement("input");
+            v.type = "text";
+            v.placeholder = "القيمة";
+            v.value = value;
+
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            rm.setAttribute("aria-label", "حذف المواصفة");
+            rm.onclick = () => row.remove();
+
+            row.append(l, v, rm);
+            $("specRows").appendChild(row);
+        }
+
+        function setImage(src) {
+            currentImage = src;
+            $("imgPreview").src = src || "";
+        }
+
+        function openForm(id = null) {
+            editingId = id;
+            const product = id === null ? null : products.find(p => p.id === id);
+
+            $("dialogTitle").textContent = product ? "تعديل المنتج" : "إضافة منتج";
+            $("fName").value = product ? product.name : "";
+            $("fPrice").value = product ? product.price : "";
+            $("fCondition").value = product ? product.condition : "جديد";
+            $("fShort").value = product ? product.shortSpecs.join("\n") : "";
+            $("fDesc").value = product ? product.description : "";
+            $("fNote").value = product ? product.note : "";
+            $("fImageFile").value = "";
+
+            const isData = product && product.image.startsWith("data:");
+            $("fImageUrl").value = product && !isData ? product.image : "";
+            setImage(product ? product.image : "");
+
+            $("specRows").innerHTML = "";
+            if (product) {
+                Object.entries(product.fullSpecs).forEach(([k, v]) => addSpecRow(k, v));
+            } else {
+                addSpecRow();
+            }
+
+            $("overlay").classList.add("active");
+        }
+
+        function closeForm() {
+            $("overlay").classList.remove("active");
+        }
+
+        function saveForm() {
+            const name = $("fName").value.trim();
+            const price = $("fPrice").value.trim();
+
+            if (!name || !price) {
+                alert("اسم المنتج والسعر مطلوبان.");
+                return;
+            }
+            if (!currentImage) {
+                alert("أضف صورة للمنتج (رابط أو رفع من الجهاز).");
+                return;
+            }
+
+            const fullSpecs = {};
+            $("specRows").querySelectorAll(".spec-row").forEach(row => {
+                const [k, v] = row.querySelectorAll("input");
+                if (k.value.trim() && v.value.trim()) fullSpecs[k.value.trim()] = v.value.trim();
+            });
+
+            const data = {
+                name,
+                price,
+                condition: $("fCondition").value,
+                image: currentImage,
+                shortSpecs: $("fShort").value.split("\n").map(s => s.trim()).filter(Boolean),
+                description: $("fDesc").value.trim(),
+                fullSpecs,
+                note: $("fNote").value.trim()
+            };
+
+            if (editingId === null) {
+                const nextId = products.reduce((max, p) => Math.max(max, p.id), 0) + 1;
+                products.push({ id: nextId, ...data });
+            } else {
+                const index = products.findIndex(p => p.id === editingId);
+                products[index] = { id: editingId, ...data };
+            }
+
+            saveDraft();
+            renderList();
+            closeForm();
+        }
+
+        function deleteProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!confirm(`حذف «${product.name}» نهائياً؟`)) return;
+            products = products.filter(p => p.id !== id);
+            saveDraft();
+            renderList();
+        }
+
+        // ===== الصور =====
+        $("fImageUrl").addEventListener("input", event => {
+            $("fImageFile").value = "";
+            setImage(event.target.value.trim());
+        });
+
+        // رفع صورة من الجهاز مع تصغيرها وتحويلها إلى JPEG لتخفيف حجم الملف.
+        $("fImageFile").addEventListener("change", event => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxWidth = 900;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#fff";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    $("fImageUrl").value = "";
+                    setImage(canvas.toDataURL("image/jpeg", 0.82));
+                };
+                img.onerror = () => alert("تعذّر قراءة الصورة، جرّب ملفاً آخر.");
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ===== التصدير والاسترجاع =====
+        function exportFile() {
+            const content = "// ملف منتجات BeeClick - مولَّد من لوحة admin.html\n" +
+                "window.PRODUCTS_DATA = " + JSON.stringify(products, null, 2) + ";\n";
+            const blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "products.js";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function resetToPublished() {
+            if (!confirm("سيتم استبدال المسودة الحالية بالنسخة المنشورة (products.js أو المنتجات الافتراضية). متابعة؟")) return;
+            products = published();
+            saveDraft();
+            renderList();
+        }
+
+        $("addBtn").onclick = () => openForm();
+        $("addSpecBtn").onclick = () => addSpecRow();
+        $("saveBtn").onclick = saveForm;
+        $("cancelBtn").onclick = closeForm;
+        $("closeBtn").onclick = closeForm;
+        $("exportBtn").onclick = exportFile;
+        $("resetBtn").onclick = resetToPublished;
+        $("overlay").addEventListener("click", event => {
+            if (event.target.id === "overlay") closeForm();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeForm();
+        });
+
+        renderList();
+    </script>
+</body>
+
+</html>
