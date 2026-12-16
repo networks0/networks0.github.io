@@ -702,210 +702,225 @@
     </footer>
 
     <script>
-        // قاعدة بيانات المنتجات: أضف أو عدّل المنتجات من هنا.
-        const productsData = [
-            {
-                id: 1,
-                name: "HP EliteBook 840 G8",
-                price: "5,400",
-                condition: "مستعمل",
-                image: "https://i.ibb.co/jk056BBZ/download.jpg",
-                shortSpecs: [
-                    "المعالج: Intel Core i5 الجيل 11",
-                    "الرام: 16GB DDR4",
-                    "التخزين: 512GB NVMe SSD"
-                ],
-                description: "حاسوب أعمال احترافي بهيكل معدني أنيق وخفيف الوزن، مثالي للبرمجة، المحاسبة، والاستخدام المكتبي المكثف.",
-                fullSpecs: {
-                    "المعالج (CPU)": "Intel Core i5-1145G7 (حتى 4.4GHz)",
-                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
-                    "القرص الصلب": "512 GB PCIe NVMe SSD سريع جداً",
-                    "الشاشة": "14 بوصة Full HD IPS مضادة للانعكاس",
-                    "كرت الشاشة": "Intel Iris Xe Graphics",
-                    "البطارية": "تدوم من 5 إلى 7 ساعات مع الشاحن الأصلي",
-                    "إضافات": "لوحة مفاتيح مضيئة، بصمة أصبع، منفذ Thunderbolt"
-                },
-                note: "الحاسوب مستورد بحالة ممتازة (Grade A+) مع ضمان 3 أشهر."
-            },
-            {
-                id: 2,
-                name: "Lenovo ThinkPad T14 Gen 2",
-                price: "5,800",
-                condition: "مستعمل",
-                image: "https://i.ibb.co/Hp4dZXc1/download.jpg",
-                shortSpecs: [
-                    "المعالج: Intel Core i7 الجيل 11",
-                    "الرام: 16GB DDR4",
-                    "التخزين: 512GB SSD"
-                ],
-                description: "سلسلة ThinkPad المعروفة بصلابتها العالية ولوحة مفاتيحها المريحة جداً للكتابة الطويلة والعمل الشاق.",
-                fullSpecs: {
-                    "المعالج (CPU)": "Intel Core i7-1165G7 (4 أنوية)",
-                    "الذاكرة العشوائية (RAM)": "16 GB قابلة للتطوير",
-                    "القرص الصلب": "512 GB M.2 NVMe SSD",
-                    "الشاشة": "14 بوصة FHD (1920x1080)",
-                    "كرت الشاشة": "Intel Iris Xe Graphics",
-                    "نظام التشغيل": "Windows 11 Pro أصلي مفعل",
-                    "المنافذ": "HDMI, USB-C, RJ45, قارئ بطاقات"
-                },
-                note: "مفحوص بالكامل من طرف فريق BeeClick وجاهز للاستخدام الفوري."
-            },
-            {
-                id: 3,
-                name: "ASUS TUF Gaming F15",
-                price: "8,900",
-                condition: "جديد",
-                image: "https://i.ibb.co/7cXbFkk/download.jpg",
-                shortSpecs: [
-                    "المعالج: Core i5-12500H",
-                    "كرت الشاشة: RTX 3050 4GB",
-                    "الشاشة: 144Hz Gaming"
-                ],
-                description: "حاسوب مخصص للألعاب والمونتاج والتصميم الهندسي (3D)، مزود بنظام تبريد متطور وشاشة فائقة السلاسة.",
-                fullSpecs: {
-                    "المعالج (CPU)": "Intel Core i5-12500H (12 نواة)",
-                    "كرت الشاشة (GPU)": "NVIDIA GeForce RTX 3050 4GB GDDR6",
-                    "الذاكرة العشوائية (RAM)": "16 GB DDR4 3200MHz",
-                    "القرص الصلب": "512 GB NVMe SSD",
-                    "الشاشة": "15.6 بوصة FHD بتردد 144Hz",
-                    "لوحة المفاتيح": "إضاءة خلفية RGB قابلة للتخصيص",
-                    "الحالة": "جديد في العلبة الأصلية غير مفتوحة"
-                },
-                note: "يشمل ضمان الشركة المصنعة لمدة سنة كاملة."
-            },
-            {
-                id: 4,
-                name: "Apple MacBook Air M1",
-                price: "7,600",
-                condition: "مستعمل",
-                image: "https://i.ibb.co/NgbrvWVt/download.jpg",
-                shortSpecs: [
-                    "المعالج: شريحة Apple M1",
-                    "الرام: 8GB الموحدة",
-                    "التخزين: 256GB SSD"
-                ],
-                description: "أداء خارق وصامت تماماً بدون مروحة، مع شاشة Retina خلابة وبطارية تدوم طوال اليوم.",
-                fullSpecs: {
-                    "المعالج (CPU)": "شريحة Apple M1 بمعالج ثماني النواة",
-                    "الذاكرة العشوائية (RAM)": "8 GB Unified Memory",
-                    "القرص الصلب": "256 GB SSD فائق السرعة",
-                    "الشاشة": "13.3 بوصة Retina بدقة 2560x1600",
-                    "صحة البطارية": "أكثر من 92% (تدوم حتى 14 ساعة)",
-                    "الوزن": "1.29 كجم فقط",
-                    "الملحقات": "شاحن Apple الأصلي وكابل Type-C"
-                },
-                note: "حالة نظيفة جداً بدون خدوش، متوفر باللون الرمادي الفلكي."
-            }
-        ];
 
-        const container = document.getElementById("productsContainer");
+// ==========================================
+// BeeClick - Products API
+// ==========================================
 
-        // عرض المنتجات حسب الفئة المختارة.
-        function renderProducts(filter = "all") {
-            container.innerHTML = "";
+const API_URL = "https://computer-store-api.taki84123.workers.dev/api/products";
 
-            const filteredProducts = filter === "all"
-                ? productsData
-                : productsData.filter(product => product.condition === filter);
+let productsData = [];
+let currentFilter = "all";
 
-            filteredProducts.forEach(product => {
-                const badgeClass = product.condition === "جديد" ? "new" : "";
-                const shortSpecsHTML = product.shortSpecs
-                    .map(spec => `<li><i class="fa-solid fa-check"></i><span>${spec}</span></li>`)
-                    .join("");
+const container = document.getElementById("productsContainer");
 
-                const card = `
-          <article class="product-card">
-            <div class="product-img-wrapper">
-              <img src="${product.image}" alt="${product.name}" loading="lazy">
-              <span class="condition-tag ${badgeClass}">${product.condition}</span>
-            </div>
+// حماية النصوص القادمة من قاعدة البيانات عند عرضها داخل HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
-            <div class="product-info">
-              <div>
-                <h3 class="product-title">${product.name}</h3>
-                <p class="product-price">${product.price} <span>درهم</span></p>
-                <ul class="product-summary">${shortSpecsHTML}</ul>
-              </div>
+// جلب المنتجات من Cloudflare D1
+async function loadProducts() {
+    container.innerHTML = `
+        <p style="text-align:center;grid-column:1/-1;padding:30px">
+            جاري تحميل المنتجات...
+        </p>
+    `;
 
-              <button class="btn-details" type="button" onclick="openModal(${product.id})">
-                <i class="fa-solid fa-circle-info"></i>
-                المزيد من التفاصيل
-              </button>
-            </div>
-          </article>
-        `;
-
-                container.insertAdjacentHTML("beforeend", card);
-            });
-        }
-
-        // تصفية المنتجات.
-        function filterProducts(category, button) {
-            document.querySelectorAll(".filter-btn").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-            renderProducts(category);
-        }
-
-        // فتح نافذة تفاصيل المنتج.
-        function openModal(productId) {
-            const product = productsData.find(item => item.id === productId);
-            if (!product) return;
-
-            document.getElementById("modalTitle").textContent = product.name;
-            document.getElementById("modalImg").src = product.image;
-            document.getElementById("modalImg").alt = product.name;
-            document.getElementById("modalPrice").innerHTML =
-                `${product.price} <span>درهم مغربي</span>`;
-            document.getElementById("modalDesc").textContent = product.description;
-            document.getElementById("modalNote").textContent = product.note;
-
-            const specsList = document.getElementById("modalSpecs");
-            specsList.innerHTML = "";
-
-            for (const [key, value] of Object.entries(product.fullSpecs)) {
-                const item = document.createElement("li");
-                const label = document.createElement("strong");
-                const detail = document.createElement("span");
-
-                label.textContent = `${key}:`;
-                detail.textContent = value;
-                item.append(label, detail);
-                specsList.appendChild(item);
-            }
-
-            const phone = "212671286406";
-            const message = `السلام عليكم متجر BeeClick، أود الاستفسار وطلب جهاز: ${product.name} بسعر ${product.price} درهم.`;
-            document.getElementById("modalWhatsappBtn").href =
-                `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
-            document.getElementById("productModal").classList.add("active");
-            document.body.style.overflow = "hidden";
-        }
-
-        // إغلاق النافذة.
-        function closeModal() {
-            document.getElementById("productModal").classList.remove("active");
-            document.body.style.overflow = "auto";
-        }
-
-        // إغلاق النافذة عند الضغط على الخلفية خارج الصندوق.
-        function closeModalOnOutside(event) {
-            if (event.target.id === "productModal") {
-                closeModal();
-            }
-        }
-
-        // إغلاق النافذة بزر Escape.
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeModal();
+    try {
+        const response = await fetch(API_URL, {
+            method: "GET",
+            cache: "no-store"
         });
 
-        // عرض جميع المنتجات عند تحميل الصفحة.
-        renderProducts();
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.products)) {
+            throw new Error("تعذر قراءة بيانات المنتجات.");
+        }
+
+        productsData = result.products;
+
+        renderProducts(currentFilter);
+
+    } catch (error) {
+        console.error("BeeClick API Error:", error);
+
+        container.innerHTML = `
+            <p style="text-align:center;grid-column:1/-1;padding:30px">
+                تعذر تحميل المنتجات حالياً.
+                يرجى المحاولة لاحقاً.
+            </p>
+        `;
+    }
+}
+
+// عرض المنتجات
+function renderProducts(filter = "all") {
+    currentFilter = filter;
+    container.innerHTML = "";
+
+    const filteredProducts = filter === "all"
+        ? productsData
+        : productsData.filter(product => product.condition === filter);
+
+    if (filteredProducts.length === 0) {
+        container.innerHTML = `
+            <p style="text-align:center;grid-column:1/-1;padding:30px">
+                لا توجد منتجات متوفرة في هذا القسم حالياً.
+            </p>
+        `;
+        return;
+    }
+
+    filteredProducts.forEach(product => {
+        const badgeClass = product.condition === "جديد" ? "new" : "";
+
+        const shortSpecsHTML = (product.shortSpecs || [])
+            .map(spec => `
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>${escapeHTML(spec)}</span>
+                </li>
+            `)
+            .join("");
+
+        const card = `
+            <article class="product-card">
+                <div class="product-img-wrapper">
+                    <img
+                        src="${escapeHTML(product.image)}"
+                        alt="${escapeHTML(product.name)}"
+                        loading="lazy"
+                    >
+                    <span class="condition-tag ${badgeClass}">
+                        ${escapeHTML(product.condition)}
+                    </span>
+                </div>
+
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">
+                            ${escapeHTML(product.name)}
+                        </h3>
+
+                        <p class="product-price">
+                            ${escapeHTML(product.price)}
+                            <span>درهم</span>
+                        </p>
+
+                        <ul class="product-summary">
+                            ${shortSpecsHTML}
+                        </ul>
+                    </div>
+
+                    <button
+                        class="btn-details"
+                        type="button"
+                        onclick="openModal(${Number(product.id)})"
+                    >
+                        <i class="fa-solid fa-circle-info"></i>
+                        المزيد من التفاصيل
+                    </button>
+                </div>
+            </article>
+        `;
+
+        container.insertAdjacentHTML("beforeend", card);
+    });
+}
+
+// تصفية المنتجات
+function filterProducts(category, button) {
+    document.querySelectorAll(".filter-btn").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderProducts(category);
+}
+
+// فتح نافذة تفاصيل المنتج
+function openModal(productId) {
+    const product = productsData.find(
+        item => Number(item.id) === Number(productId)
+    );
+
+    if (!product) return;
+
+    document.getElementById("modalTitle").textContent = product.name;
+    document.getElementById("modalImg").src = product.image;
+    document.getElementById("modalImg").alt = product.name;
+
+    document.getElementById("modalPrice").innerHTML =
+        `${escapeHTML(product.price)} <span>درهم مغربي</span>`;
+
+    document.getElementById("modalDesc").textContent =
+        product.description || "";
+
+    document.getElementById("modalNote").textContent =
+        product.note || "";
+
+    const specsList = document.getElementById("modalSpecs");
+    specsList.innerHTML = "";
+
+    const fullSpecs = product.fullSpecs || {};
+
+    for (const [key, value] of Object.entries(fullSpecs)) {
+        const item = document.createElement("li");
+        const label = document.createElement("strong");
+        const detail = document.createElement("span");
+
+        label.textContent = `${key}:`;
+        detail.textContent = value;
+
+        item.append(label, detail);
+        specsList.appendChild(item);
+    }
+
+    const phone = "212671286406";
+
+    const message =
+        `السلام عليكم متجر BeeClick، أود الاستفسار وطلب جهاز: ${product.name} بسعر ${product.price} درهم.`;
+
+    document.getElementById("modalWhatsappBtn").href =
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    document.getElementById("productModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// إغلاق النافذة
+function closeModal() {
+    document.getElementById("productModal").classList.remove("active");
+    document.body.style.overflow = "auto";
+}
+
+// إغلاق النافذة عند الضغط خارج الصندوق
+function closeModalOnOutside(event) {
+    if (event.target.id === "productModal") {
+        closeModal();
+    }
+}
+
+// إغلاق النافذة بزر Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+// تحميل المنتجات عند فتح المتجر
+loadProducts();
+
     </script>
 </body>
 
